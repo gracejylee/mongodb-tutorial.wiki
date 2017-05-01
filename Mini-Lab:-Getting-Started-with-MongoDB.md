@@ -2,7 +2,7 @@
 * Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!
 
 ## Create a Collection and Import Data
-* In this tutorial, we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document in the restaurants collection: 
+* In MongoDB, databases hold collections of documents. (If you are familiar with relational databases, a collection is the equivalent of a table in a RDBMS). In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document in the restaurants collection: 
 ```
 {
   "address": {
@@ -24,3 +24,74 @@
   "restaurant_id": "30075445"
 }
 ```
+* You must have a running **mongod** instance in order to import data into the database. (This should have already been completed in the Setup section.)
+* First, retrieve the restaurants data from https://raw.githubusercontent.com/mongodb/docs-assets/primer-dataset/primer-dataset.json by right-clicking and saving to Downloads as **primer-dataset.json**.
+* In a new terminal window, run
+```
+mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-dataset.json
+```
+## Find and Query Data with the **mongo** Shell
+* Run **mongo** to open the mongo shell.
+* You can call the **count()** method to return the number of documents in a collection. We'll use this to verify that the data was imported successfully. This should return 25359.
+```
+db.restaurants.count()
+```
+* Use **findOne()** to see one document.
+```
+db.restaurants.findOne()
+```
+* Let's query by a top level field (e.g. "borough"). The following operation finds documents whose **borough** field equals **"Manhattan"**:
+```
+db.restaurants.find( { "borough": "Manhattan" } )
+```
+## Inserting Data
+* Let’s **insert** a new JSON document for a restaurant called Vella into the restaurants collection:
+```
+db.restaurants.insert(
+   {
+      "address" : {
+         "street" : "2 Avenue",
+         "zipcode" : "10075",
+         "building" : "1480",
+         "coord" : [ -73.9557413, 40.7720266 ]
+      },
+      "borough" : "Manhattan",
+      "cuisine" : "Italian",
+      "grades" : [
+         {
+            "date" : ISODate("2014-10-01T00:00:00Z"),
+            "grade" : "A",
+            "score" : 11
+         },
+         {
+            "date" : ISODate("2014-01-16T00:00:00Z"),
+            "grade" : "B",
+            "score" : 17
+         }
+      ],
+      "name" : "Vella",
+      "restaurant_id" : "41704620"
+   }
+)
+```
+## Deleting Data
+* Let’s remove all the documents that match a specified condition (e.g. all restaurants in the borough of Staten Island):
+```
+db.restaurants.remove( { "borough": "Staten Island" } )
+```
+## Updating Data
+* You can use the **update()** method to update documents of a collection. The method accepts as its parameters:
+    *  a filter document to match the documents to update,
+    *  an update document to specify the modification to perform, and
+    *  an options parameter (optional)
+* Let's update a top level field (e.g. cuisine). The following operation updates the first document with name equal to **"Juni"**, using the **$set** operator to update the **cuisine** field and the **$currentDate** operator to update the **lastModified** field with the current date.
+```
+db.restaurants.update(
+    { "name" : "Juni" },
+    {
+      $set: { "cuisine": "American (New)" },
+      $currentDate: { "lastModified": true }
+    }
+)
+```
+* Note: By default, the update() method updates a single document. Use the multi option to update all documents that match the criteria.
