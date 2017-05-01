@@ -95,3 +95,4 @@ db.restaurants.update(
 )
 ```
 * Note: By default, the **update()** method updates a single document. Use the **multi** option to update all documents that match the criteria.
+## Using the mapReduce() Method
