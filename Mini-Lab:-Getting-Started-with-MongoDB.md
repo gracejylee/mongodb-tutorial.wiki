@@ -2,7 +2,7 @@
 * Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!
 
 ## Create a Collection and Import Data
-* In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document in the restaurants collection: 
+* In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document from the restaurants collection: 
 ```json
 {
   "address": {
@@ -30,7 +30,8 @@
 ```
 mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-dataset.json
 ```
-* The **mongoimport** connects to a **mongod** instance running on localhost on port number 27017. The restaurant data from the **primer-dataset.json** file has now been imported to the **restaurants collection** in the **test database**!
+* The **mongoimport** connects to a **mongod** instance running on localhost on port number 27017. 
+* Congrats, the restaurant data from the **primer-dataset.json** file has now been imported to the **restaurants collection** in the **test database**!
 
 ## Find and Query Data with the **mongo** Shell
 * Run **mongo** to open the mongo shell.
@@ -85,8 +86,11 @@ db.restaurants.remove( { "borough": "Staten Island" } )
 * You can use the **update()** method to update documents of a collection. The method accepts as its parameters:
     1.   a _**filter document**_ to find the documents to update,
     2.   an _**update document**_ to specify what needs to be changed,
-    3.   an _options parameter_ (optional)
-* Let's update a top level field (e.g. **cuisine**). The following operation updates the _first document_ with name equal to **"Juni"**, using the **$set** operator to update the **cuisine** field and the **$currentDate** operator to update the **lastModified** field with the current date.
+    3.   an _**options parameter**_ (optional)
+* Let's update a top level field (e.g. **cuisine**). 
+    * First, we need to specify which document to update - the document in which the **"name"** field is equal to **"Juni"**. 
+    * Use the **$set** operator to update the **cuisine** field.
+    * Use **$currentDate** operator to update the **lastModified** field with the current date.
 ```
 db.restaurants.update(
     { "name" : "Juni" },
@@ -96,6 +100,6 @@ db.restaurants.update(
     }
 )
 ```
-* Note: By default, the **update()** method updates a single document. Use the **multi** option to update all documents that match the criteria.
+* Note: By default, the **update()** method updates a single document. Use the **multi** option to update all documents that match the criteria (not covered in this tutorial).
 ## Using the mapReduce() Method
 * MongoDB provides a **mapReduce** database command for performing map reduce operations over a collection. In the mongo shell, the **db.collection.mapReduce()** method is a wrapper around the mapReduce command.
