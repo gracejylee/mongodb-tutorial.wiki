@@ -2,6 +2,7 @@
 * Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!  
 
 
+
 # Create a Collection and Import Data
 * In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document from the restaurants collection: 
 ```json
@@ -35,6 +36,7 @@ mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-
 * Congrats, the restaurant data from the **primer-dataset.json** file has now been imported to the **restaurants collection** in the **test database**!   
 
 
+
 # Find and Query Data with the **mongo** Shell
 * Run **mongo** to open the mongo shell.
 * You can call the **count()** method to return the number of documents in a collection. We'll use this to verify that the data was imported successfully. This should return 25359.
@@ -49,6 +51,7 @@ db.restaurants.findOne()
 ```
 db.restaurants.find( { "borough": "Manhattan" } )  
 ```   
+
 
 
 # Inserting Data
@@ -83,11 +86,15 @@ db.restaurants.insert(
 ```  
 
 
+
 # Deleting Data
 * Next, try **removing** all the documents that match a specified condition (e.g. all restaurants in the borough of Staten Island):
 ```
 db.restaurants.remove( { "borough": "Staten Island" } )
-```
+```   
+
+
+
 ## Updating Data
 * You can use the **update()** method to update documents of a collection. The method accepts as its parameters:
     1.   a _**filter document**_ to find the documents to update,
