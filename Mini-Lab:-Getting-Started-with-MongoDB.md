@@ -1,9 +1,6 @@
 # Installation and Setup
 * Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!  
 
-
-
-
 # Create a Collection and Import Data
 * In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document from the restaurants collection: 
 ```json
@@ -36,9 +33,6 @@ mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-
 * The **mongoimport** connects to a **mongod** instance running on localhost on port number 27017. 
 * Congrats, the restaurant data from the **primer-dataset.json** file has now been imported to the **restaurants collection** in the **test database**!   
 
-
-
-
 # Find and Query Data with the **mongo** Shell
 * Run **mongo** to open the mongo shell.
 * You can call the **count()** method to return the number of documents in a collection. We'll use this to verify that the data was imported successfully. This should return 25359.
@@ -53,9 +47,6 @@ mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-
 ```
 db.restaurants.find( { "borough": "Manhattan" } )  
 ```   
-
-
-
 
 # Insert Data
 * Let’s **insert** a new JSON document for a restaurant called Vella into the restaurants collection:
@@ -88,14 +79,11 @@ db.restaurants.insert(
 )
 ```  
 
-
-
 # Delete Data
 * Next, try **removing** all the documents that match a specified condition (e.g. all restaurants in the borough of Staten Island):
 ```
 db.restaurants.remove( { "borough": "Staten Island" } )
 ```   
-
 
 # Update Data
 * You can use the **update()** method to update documents of a collection. The method accepts as its parameters:
@@ -116,9 +104,6 @@ db.restaurants.update(
 )
 ```
 * Note: By default, the **update()** method updates a single document. Use the **multi** option to update all documents that match the criteria (not covered in this tutorial).     
-
-
-
 
 # Using the mapReduce() Method
 * MongoDB provides a **mapReduce** database command for performing map reduce operations over a collection. In the mongo shell, the **db.collection.mapReduce()** method is a wrapper around the mapReduce command.
