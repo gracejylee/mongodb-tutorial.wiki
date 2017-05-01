@@ -131,7 +131,7 @@ mapper = function () { emit(this.cuisine, 1); };
 ```
 reducer = function (cuisine, count) { return Array.sum(count); };
 ```
-* Pass both functions into the mapReduce method, along with filename where you want the output to be stored.
+* Pass both functions into the mapReduce method, along with the filename where you want the output to be stored.
 ```
 db.restaurants.mapReduce(mapper, reducer, { out : "example1_results" } );
 ```
