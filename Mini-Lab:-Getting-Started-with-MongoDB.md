@@ -57,7 +57,7 @@ db.restaurants.find( { "borough": "Manhattan" } )
 
 
 
-# Inserting Data
+# Insert Data
 * Let’s **insert** a new JSON document for a restaurant called Vella into the restaurants collection:
 ```
 db.restaurants.insert(
@@ -90,14 +90,14 @@ db.restaurants.insert(
 
 
 
-# Deleting Data
+# Delete Data
 * Next, try **removing** all the documents that match a specified condition (e.g. all restaurants in the borough of Staten Island):
 ```
 db.restaurants.remove( { "borough": "Staten Island" } )
 ```   
 
 
-# Updating Data
+# Update Data
 * You can use the **update()** method to update documents of a collection. The method accepts as its parameters:
     1.   a _**filter document**_ to find the documents to update,
     2.   an _**update document**_ to specify what needs to be changed,
