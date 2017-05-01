@@ -1,5 +1,6 @@
 # Installation and Setup
-* Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!
+* Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!  
+
 
 # Create a Collection and Import Data
 * In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document from the restaurants collection: 
@@ -31,7 +32,8 @@
 mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-dataset.json
 ```
 * The **mongoimport** connects to a **mongod** instance running on localhost on port number 27017. 
-* Congrats, the restaurant data from the **primer-dataset.json** file has now been imported to the **restaurants collection** in the **test database**!
+* Congrats, the restaurant data from the **primer-dataset.json** file has now been imported to the **restaurants collection** in the **test database**!   
+
 
 # Find and Query Data with the **mongo** Shell
 * Run **mongo** to open the mongo shell.
@@ -45,9 +47,11 @@ db.restaurants.findOne()
 ```
 * Let's query by a top level field (e.g. **"borough"**). The following operation finds documents whose **borough** field equals **"Manhattan"**:
 ```
-db.restaurants.find( { "borough": "Manhattan" } )
-```
-## Inserting Data
+db.restaurants.find( { "borough": "Manhattan" } )  
+```   
+
+
+# Inserting Data
 * Let’s **insert** a new JSON document for a restaurant called Vella into the restaurants collection:
 ```
 db.restaurants.insert(
@@ -76,8 +80,10 @@ db.restaurants.insert(
       "restaurant_id" : "41704620"
    }
 )
-```
-## Deleting Data
+```  
+
+
+# Deleting Data
 * Next, try **removing** all the documents that match a specified condition (e.g. all restaurants in the borough of Staten Island):
 ```
 db.restaurants.remove( { "borough": "Staten Island" } )
