@@ -122,3 +122,20 @@ db.restaurants.update(
 
 # Using the mapReduce() Method
 * MongoDB provides a **mapReduce** database command for performing map reduce operations over a collection. In the mongo shell, the **db.collection.mapReduce()** method is a wrapper around the mapReduce command.
+* Let's start with a basic operation that will tell us how many restaurants of each cuisine there are in the collection.
+* First, define the mapper function (in the mongo shell):
+```
+mapper = function () { emit(this.cuisine, 1); };
+```
+* Next, define the reducer function:
+```
+reducer = function (cuisine, count) { return Array.sum(count); };
+```
+* Pass both functions into the mapReduce method, along with filename where you want the output to be stored.
+```
+db.restaurants.mapReduce(mapper, reducer, { out : "example1_results" } );
+```
+* Show the results.
+```
+db.example1_results.find()
+```
