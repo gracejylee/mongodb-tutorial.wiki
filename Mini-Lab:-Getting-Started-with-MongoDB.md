@@ -1,7 +1,7 @@
-## Installation and Setup
+# Installation and Setup
 * Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!
 
-## Create a Collection and Import Data
+# Create a Collection and Import Data
 * In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document from the restaurants collection: 
 ```json
 {
@@ -33,7 +33,7 @@ mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-
 * The **mongoimport** connects to a **mongod** instance running on localhost on port number 27017. 
 * Congrats, the restaurant data from the **primer-dataset.json** file has now been imported to the **restaurants collection** in the **test database**!
 
-## Find and Query Data with the **mongo** Shell
+# Find and Query Data with the **mongo** Shell
 * Run **mongo** to open the mongo shell.
 * You can call the **count()** method to return the number of documents in a collection. We'll use this to verify that the data was imported successfully. This should return 25359.
 ``` 
