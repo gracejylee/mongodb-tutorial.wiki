@@ -75,7 +75,7 @@ db.restaurants.insert(
 )
 ```
 ## Deleting Data
-* Let’s remove all the documents that match a specified condition (e.g. all restaurants in the borough of Staten Island):
+* Next, try removing all the documents that match a specified condition (e.g. all restaurants in the borough of Staten Island):
 ```
 db.restaurants.remove( { "borough": "Staten Island" } )
 ```
@@ -84,7 +84,7 @@ db.restaurants.remove( { "borough": "Staten Island" } )
     *  a filter document to match the documents to update,
     *  an update document to specify the modification to perform, and
     *  an options parameter (optional)
-* Let's update a top level field (e.g. cuisine). The following operation updates the first document with name equal to **"Juni"**, using the **$set** operator to update the **cuisine** field and the **$currentDate** operator to update the **lastModified** field with the current date.
+* Let's update a top level field (e.g. cuisine). The following operation updates the _first document_ with name equal to **"Juni"**, using the **$set** operator to update the **cuisine** field and the **$currentDate** operator to update the **lastModified** field with the current date.
 ```
 db.restaurants.update(
     { "name" : "Juni" },
@@ -94,4 +94,4 @@ db.restaurants.update(
     }
 )
 ```
-* Note: By default, the update() method updates a single document. Use the multi option to update all documents that match the criteria.
+* Note: By default, the **update()** method updates a single document. Use the **multi** option to update all documents that match the criteria.
