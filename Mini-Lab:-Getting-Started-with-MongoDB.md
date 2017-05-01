@@ -43,11 +43,55 @@ mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-
 * Run **mongo** to open the mongo shell.
 * You can call the **count()** method to return the number of documents in a collection. We'll use this to verify that the data was imported successfully. This should return 25359.
 ``` 
-db.restaurants.count()
+> **db.restaurants.count()**
+25362
 ```
 * Use **findOne()** to see one document.
 ```
-db.restaurants.findOne()
+> **db.restaurants.findOne()**
+{
+	"_id" : ObjectId("59068448ac29b6c4113e7fec"),
+	"address" : {
+		"building" : "1007",
+		"coord" : [
+			-73.856077,
+			40.848447
+		],
+		"street" : "Morris Park Ave",
+		"zipcode" : "10462"
+	},
+	"borough" : "Bronx",
+	"cuisine" : "Bakery",
+	"grades" : [
+		{
+			"date" : ISODate("2014-03-03T00:00:00Z"),
+			"grade" : "A",
+			"score" : 2
+		},
+		{
+			"date" : ISODate("2013-09-11T00:00:00Z"),
+			"grade" : "A",
+			"score" : 6
+		},
+		{
+			"date" : ISODate("2013-01-24T00:00:00Z"),
+			"grade" : "A",
+			"score" : 10
+		},
+		{
+			"date" : ISODate("2011-11-23T00:00:00Z"),
+			"grade" : "A",
+			"score" : 9
+		},
+		{
+			"date" : ISODate("2011-03-10T00:00:00Z"),
+			"grade" : "B",
+			"score" : 14
+		}
+	],
+	"name" : "Morris Park Bake Shop",
+	"restaurant_id" : "30075445"
+}
 ```
 * Let's query by a top level field (e.g. **"borough"**). The following operation finds documents whose **borough** field equals **"Manhattan"**:
 ```
