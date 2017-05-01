@@ -3,6 +3,7 @@
 
 
 
+
 # Create a Collection and Import Data
 * In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document from the restaurants collection: 
 ```json
@@ -37,6 +38,7 @@ mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-
 
 
 
+
 # Find and Query Data with the **mongo** Shell
 * Run **mongo** to open the mongo shell.
 * You can call the **count()** method to return the number of documents in a collection. We'll use this to verify that the data was imported successfully. This should return 25359.
@@ -51,6 +53,7 @@ db.restaurants.findOne()
 ```
 db.restaurants.find( { "borough": "Manhattan" } )  
 ```   
+
 
 
 
@@ -94,8 +97,7 @@ db.restaurants.remove( { "borough": "Staten Island" } )
 ```   
 
 
-
-## Updating Data
+# Updating Data
 * You can use the **update()** method to update documents of a collection. The method accepts as its parameters:
     1.   a _**filter document**_ to find the documents to update,
     2.   an _**update document**_ to specify what needs to be changed,
@@ -113,6 +115,10 @@ db.restaurants.update(
     }
 )
 ```
-* Note: By default, the **update()** method updates a single document. Use the **multi** option to update all documents that match the criteria (not covered in this tutorial).
-## Using the mapReduce() Method
+* Note: By default, the **update()** method updates a single document. Use the **multi** option to update all documents that match the criteria (not covered in this tutorial).     
+
+
+
+
+# Using the mapReduce() Method
 * MongoDB provides a **mapReduce** database command for performing map reduce operations over a collection. In the mongo shell, the **db.collection.mapReduce()** method is a wrapper around the mapReduce command.
