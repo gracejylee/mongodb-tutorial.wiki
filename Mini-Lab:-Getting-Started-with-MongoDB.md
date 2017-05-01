@@ -96,4 +96,4 @@ db.restaurants.update(
 ```
 * Note: By default, the **update()** method updates a single document. Use the **multi** option to update all documents that match the criteria.
 ## Using the mapReduce() Method
-* MongoDB provides a mapReduce command for performing map reduce operations over a collection. In the mongo shell, the db.collection.mapReduce() method is a wrapper around the mapReduce command.
+* MongoDB provides a **mapReduce** database command for performing map reduce operations over a collection. In the mongo shell, the **db.collection.mapReduce()** method is a wrapper around the mapReduce command.
