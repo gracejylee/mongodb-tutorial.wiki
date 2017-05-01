@@ -2,8 +2,8 @@
 * Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!
 
 ## Create a Collection and Import Data
-* In MongoDB, databases hold collections of documents. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document in the restaurants collection: 
-```
+* In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document in the restaurants collection: 
+```json
 {
   "address": {
      "building": "1007",
@@ -30,10 +30,12 @@
 ```
 mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-dataset.json
 ```
+* The **mongoimport** connects to a **mongod** instance running on localhost on port number 27017. The restaurant data from the **primer-dataset.json** file has now been imported to the **restaurants collection** in the **test database**!
+
 ## Find and Query Data with the **mongo** Shell
 * Run **mongo** to open the mongo shell.
 * You can call the **count()** method to return the number of documents in a collection. We'll use this to verify that the data was imported successfully. This should return 25359.
-```
+``` 
 db.restaurants.count()
 ```
 * Use **findOne()** to see one document.
@@ -81,9 +83,9 @@ db.restaurants.remove( { "borough": "Staten Island" } )
 ```
 ## Updating Data
 * You can use the **update()** method to update documents of a collection. The method accepts as its parameters:
-    *  a filter document to match the documents to update,
-    *  an update document to specify the modification to perform, and
-    *  an options parameter (optional)
+    1.   a _**filter document**_ to find the documents to update,
+    2.   an _**update document**_ to specify what needs to be changed,
+    3.   an _options parameter_ (optional)
 * Let's update a top level field (e.g. **cuisine**). The following operation updates the _first document_ with name equal to **"Juni"**, using the **$set** operator to update the **cuisine** field and the **$currentDate** operator to update the **lastModified** field with the current date.
 ```
 db.restaurants.update(
