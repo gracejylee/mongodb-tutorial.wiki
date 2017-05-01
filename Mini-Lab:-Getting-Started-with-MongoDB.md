@@ -2,7 +2,7 @@
 * Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!
 
 ## Create a Collection and Import Data
-* In MongoDB, databases hold collections of documents. (If you are familiar with relational databases, a collection is the equivalent of a table in a RDBMS). In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document in the restaurants collection: 
+* In MongoDB, databases hold collections of documents. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document in the restaurants collection: 
 ```
 {
   "address": {
@@ -24,7 +24,7 @@
   "restaurant_id": "30075445"
 }
 ```
-* You must have a running **mongod** instance in order to import data into the database. (This should have already been completed in the Setup section.)
+* You must have a running **mongod** instance in order to import data into the database. (This step should have already been completed in the Setup section.)
 * First, retrieve the restaurants data from https://raw.githubusercontent.com/mongodb/docs-assets/primer-dataset/primer-dataset.json by right-clicking and saving to Downloads as **primer-dataset.json**.
 * In a new terminal window, run
 ```
