@@ -40,7 +40,7 @@ db.restaurants.count()
 ```
 db.restaurants.findOne()
 ```
-* Let's query by a top level field (e.g. "borough"). The following operation finds documents whose **borough** field equals **"Manhattan"**:
+* Let's query by a top level field (e.g. **"borough"**). The following operation finds documents whose **borough** field equals **"Manhattan"**:
 ```
 db.restaurants.find( { "borough": "Manhattan" } )
 ```
@@ -75,7 +75,7 @@ db.restaurants.insert(
 )
 ```
 ## Deleting Data
-* Next, try removing all the documents that match a specified condition (e.g. all restaurants in the borough of Staten Island):
+* Next, try **removing** all the documents that match a specified condition (e.g. all restaurants in the borough of Staten Island):
 ```
 db.restaurants.remove( { "borough": "Staten Island" } )
 ```
@@ -84,7 +84,7 @@ db.restaurants.remove( { "borough": "Staten Island" } )
     *  a filter document to match the documents to update,
     *  an update document to specify the modification to perform, and
     *  an options parameter (optional)
-* Let's update a top level field (e.g. cuisine). The following operation updates the _first document_ with name equal to **"Juni"**, using the **$set** operator to update the **cuisine** field and the **$currentDate** operator to update the **lastModified** field with the current date.
+* Let's update a top level field (e.g. **cuisine**). The following operation updates the _first document_ with name equal to **"Juni"**, using the **$set** operator to update the **cuisine** field and the **$currentDate** operator to update the **lastModified** field with the current date.
 ```
 db.restaurants.update(
     { "name" : "Juni" },
