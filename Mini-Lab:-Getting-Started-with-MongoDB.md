@@ -15,11 +15,11 @@ export PATH=<mongodb-install-directory>/bin:$PATH
 ```
 * Before you start MongoDB for the first time, create the directory to which the mongod process will write data. By default, the mongod process uses the /data/db directory.
 ```
-mkdir -p ~/data/db
+sudo mkdir -p /data/db
 ``` 
 * Set permissions for the data directory.
 ```
-sudo chmod a+rwx ~/data/db
+sudo chmod a+rwx /data/db
 ```
 * To run MongoDB, run the mongod process.
 ```
