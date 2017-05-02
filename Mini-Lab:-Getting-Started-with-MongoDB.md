@@ -2,7 +2,7 @@
 * Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!  
 
 ## Create a Collection and Import Data
-* In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document from the restaurants collection: 
+* In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document from the restaurants collection, which will contain information pertaining to 25359 restaurants in New York City: 
 ```json
 {
   "address": {
@@ -24,14 +24,14 @@
   "restaurant_id": "30075445"
 }
 ```
-* You must have a running **mongod** instance in order to import data into the database. (This step should have already been completed in the Setup section.)
-* First, retrieve the restaurants data from https://raw.githubusercontent.com/mongodb/docs-assets/primer-dataset/primer-dataset.json by right-clicking and saving to Downloads as **primer-dataset.json**.
+* In order to import data, you must have a **mongod** instance running on your machine. (This step should have already been completed in the Installation and Setup section.)
+* Retrieve the restaurants data from https://raw.githubusercontent.com/mongodb/docs-assets/primer-dataset/primer-dataset.json by right-clicking and saving to Downloads as **primer-dataset.json**. 
 * In a new terminal window, run
 ```
 mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-dataset.json
 ```
 * The **mongoimport** connects to a **mongod** instance running on localhost on port number 27017. 
-* Congrats, the restaurant data from the **primer-dataset.json** file has now been imported to the **restaurants collection** in the **test database**!   
+* Congrats, the restaurant data from the **primer-dataset.json** file has now been imported to the **restaurants** collection in the **test** database!   
 
 ## Find and Query Data with the **mongo** Shell
 * Run **mongo** to open the mongo shell.
@@ -86,11 +86,11 @@ db.restaurants.remove( { "borough": "Staten Island" } )
 ```   
 
 ## Update Data
-* You can use the **update()** method to update documents of a collection. The method accepts as its parameters:
+* You can use the **update()** method to update documents of a collection. Its parameters are:
     1.   a _**filter document**_ to find the documents to update,
     2.   an _**update document**_ to specify what needs to be changed,
     3.   an _**options parameter**_ (optional)
-* Let's update a top level field (e.g. **cuisine**). 
+* Let's try updating a top level field (e.g. **cuisine**). 
     * First, we need to specify which document to update - the document in which the **"name"** field is equal to **"Juni"**. 
     * Use the **$set** operator to update the **cuisine** field.
     * Use **$currentDate** operator to update the **lastModified** field with the current date.
@@ -108,19 +108,43 @@ db.restaurants.update(
 ## Using the mapReduce() Method
 * MongoDB provides a **mapReduce** database command for performing map reduce operations over a collection. In the mongo shell, the **db.collection.mapReduce()** method is a wrapper around the mapReduce command.
 * Let's start with a basic operation that will tell us how many restaurants of each cuisine there are in the collection.
-* First, define the mapper function (in the mongo shell):
+* First, define the map function (in the mongo shell):
 ```
 mapper = function () { emit(this.cuisine, 1); };
 ```
-* Next, define the reducer function:
+* Next, define the reduce function:
 ```
 reducer = function (cuisine, count) { return Array.sum(count); };
 ```
-* Pass both functions into the mapReduce method, along with the filename where you want the output to be stored.
+* Pass both functions into the mapReduce method, along with the document where you want the output to be stored.
 ```
 db.restaurants.mapReduce(mapper, reducer, { out : "example1_results" } );
 ```
-* Show the results.
+* Show the results: Use the find() method to display the document storing the output.
 ```
 db.example1_results.find()
 ```
+* Let's try another example. Our goal will be to find the number of Italian restaurants in each borough.
+* Define the map function.
+```
+mapper = function() { emit(this.borough, 1); };
+```
+* Define the reduce function.
+```
+reduce = function(borough, count) { return Array.sum(count); };
+```
+* Pass the two functions into the mapReduce method. This time, we will also use the **query** argument in order to specify which documents (i.e. the documents in which the cuisine field is equal to "Italian") are inputted to the **map** function.
+```
+db.posts.mapReduce( 
+   mapper, 	
+   reducer, {  
+      query:{cuisine:"Italian"},  
+      out:"example2_results" 
+   }
+)
+```
+* Take a look at the results.
+```
+db.example2_results.find()
+```
+That's it! We hope this tutorial was helpful!
