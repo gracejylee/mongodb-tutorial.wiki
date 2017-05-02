@@ -61,21 +61,21 @@ mongoimport --db test --collection restaurants --drop --file ~/Downloads/primer-
 ## Find and Query Data with the **mongo** Shell
 * Run **mongo** to open the mongo shell.
 * You can call the **count()** method to return the number of documents in a collection. We'll use this to verify that the data was imported successfully. This should return 25359.
-``` 
-> db.restaurants.count()
+```javascript
+db.restaurants.count()
 ```
 * Use **findOne()** to see one document.
-```
-> db.restaurants.findOne()
+```javascript
+db.restaurants.findOne()
 ```
 * Let's query by a top level field (e.g. **"borough"**). The following operation finds documents whose **borough** field equals **"Manhattan"**:
-```
+```javascript
 db.restaurants.find( { "borough": "Manhattan" } )  
 ```   
 
 ## Insert Data
 * Let’s **insert** a new JSON document for a restaurant called Vella into the restaurants collection:
-```
+```javascript
 db.restaurants.insert(
    {
       "address" : {
@@ -106,7 +106,7 @@ db.restaurants.insert(
 
 ## Delete Data
 * Next, try **removing** all the documents that match a specified condition (e.g. all restaurants in the borough of Staten Island):
-```
+```javascript
 db.restaurants.remove( { "borough": "Staten Island" } )
 ```   
 
@@ -119,7 +119,7 @@ db.restaurants.remove( { "borough": "Staten Island" } )
     * First, we need to specify which document to update - the document in which the **"name"** field is equal to **"Juni"**. 
     * Use the **$set** operator to update the **cuisine** field.
     * Use **$currentDate** operator to update the **lastModified** field with the current date.
-```
+```javascript
 db.restaurants.update(
     { "name" : "Juni" },
     {
@@ -134,32 +134,32 @@ db.restaurants.update(
 * MongoDB provides a **mapReduce** database command for performing map reduce operations over a collection. In the mongo shell, the **db.collection.mapReduce()** method is a wrapper around the mapReduce command.
 * Let's start with a basic operation that will tell us how many restaurants of each cuisine there are in the collection.
 * First, define the map function (in the mongo shell):
-```
+```javascript
 mapper = function () { emit(this.cuisine, 1); };
 ```
 * Next, define the reduce function:
-```
+```javascript
 reducer = function (cuisine, count) { return Array.sum(count); };
 ```
 * Pass both functions into the mapReduce method, along with the document where you want the output to be stored.
-```
+```javascript
 db.restaurants.mapReduce(mapper, reducer, { out : "example1_results" } );
 ```
 * Show the results: Use the find() method to display the document storing the output.
-```
+```javascript
 db.example1_results.find()
 ```
 * Let's try another example. Our goal will be to find the number of Italian restaurants in each borough.
 * Define the map function.
-```
+```javascript
 mapper = function() { emit(this.borough, 1); };
 ```
 * Define the reduce function.
-```
+```javascript
 reduce = function(borough, count) { return Array.sum(count); };
 ```
 * Pass the two functions into the mapReduce method. This time, we will also use the **query** argument in order to specify which documents (i.e. the documents in which the cuisine field is equal to "Italian") are inputted to the **map** function.
-```
+```javascript
 db.posts.mapReduce( 
    mapper, 	
    reducer, {  
@@ -169,7 +169,7 @@ db.posts.mapReduce(
 )
 ```
 * Take a look at the results.
-```
+```javascript
 db.example2_results.find()
 ```
 That's it! We hope this tutorial was helpful!
