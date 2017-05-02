@@ -9,7 +9,7 @@ cp -R -n mongodb-osx-x86_64-3.4.4/ mongodb
 ```
 emacs -nw .bash_profile
 ```
-* Add this line to the file, replacing <mongodb-install-directory> with the path to the extracted MongoDB archive (Note: If you have a Mac, you can get the path to the directory by dragging the MongoDB folder to the terminal):
+* Add this line to the file, replacing \<mongodb-install-directory> with the path to the extracted MongoDB archive (If you have a Mac, you can get the path to the directory by dragging the MongoDB folder to the terminal):
 ```
 export PATH=<mongodb-install-directory>/bin:$PATH
 ```
