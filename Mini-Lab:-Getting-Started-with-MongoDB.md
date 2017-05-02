@@ -1,5 +1,30 @@
 ## Installation and Setup
-* Follow the instructions on [this page](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/ ) to install MongoDB on your Mac. Feel free to ask Grace or Muriel for help if you run into trouble!  
+* Download and extract the [binary files](https://www.mongodb.com/download-center?_ga=1.93492637.1015259962.1492523819#community).
+* Copy the extracted folder to the location from which MongoDB will run.
+```
+mkdir -p mongodb
+cp -R -n mongodb-osx-x86_64-3.4.4/ mongodb
+```
+* In the terminal, access your shell's bash_profile file.
+```
+emacs -nw .bash_profile
+```
+* Add this line to the file, replacing <mongodb-install-directory> with the path to the extracted MongoDB archive (Note: If you have a Mac, you can get the path to the directory by dragging the MongoDB folder to the terminal):
+```
+export PATH=<mongodb-install-directory>/bin:$PATH
+```
+* Before you start MongoDB for the first time, create the directory to which the mongod process will write data. By default, the mongod process uses the /data/db directory.
+```
+mkdir -p /data/db
+``` 
+* Set permissions for the data directory.
+```
+sudo chmod a+rwx /data/db
+```
+* To run MongoDB, run the mongod process.
+```
+mongod
+```
 
 ## Create a Collection and Import Data
 * In MongoDB, databases hold **collections** of **documents**. If you are familiar with relational databases, you can think of a collection as the equivalent of a table in a RDBMS. In this tutorial we will be working with the **restaurants** collection in the **test** database. Here's a sample JSON document from the restaurants collection, which will contain information pertaining to 25359 restaurants in New York City: 
